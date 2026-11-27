@@ -30,7 +30,12 @@
       "addressRegion": "Khulna",
       "addressCountry": "Bangladesh"
     },
-    "url": "https://www.linkedin.com/in/riponsk55/"
+    "url": "https://www.linkedin.com/in/riponsk55/",
+    "sameAs": [
+      "https://www.linkedin.com/in/riponsk55/",
+      "https://github.com/riponsk55/",
+      "https://www.facebook.com/riponsk55"
+    ]
   }
   </script>
   <!-- Google Fonts: Hind Siliguri (Bangla fallback). Display font uses native San Francisco / system-UI stack. -->
@@ -410,6 +415,88 @@
       box-shadow: 0 0 26px rgba(255, 0, 229, 0.5), 0 0 10px rgba(0, 240, 255, 0.4);
       transform: scale(1.08) rotate(-4deg);
     }
+    /* Demo filter tabs (Website Development Service section) */
+    .demo-filter-btn {
+      padding: 0.5rem 1.25rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .demo-filter-btn:hover {
+      border-color: rgba(0, 240, 255, 0.5);
+      color: #fff;
+    }
+    .demo-filter-btn.active {
+      background: linear-gradient(135deg, #00F0FF, #B026FF);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+    }
+    .demo-card { transition: opacity 0.3s ease, transform 0.3s ease; }
+    .demo-card.demo-hidden { display: none; }
+    /* Website Development Service: 3 category cards + opened panel */
+    .cat-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1.75rem;
+      border-radius: 1.25rem;
+      text-align: left;
+      cursor: pointer;
+      color: #e5e7eb;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .cat-card:hover { transform: translateY(-4px); }
+    .cat-card:focus-visible { outline: 2px solid #00F0FF; outline-offset: 3px; }
+    .cat-card.is-open { border-color: rgba(0, 240, 255, 0.75); box-shadow: 0 0 30px rgba(0, 240, 255, 0.35); }
+    .cat-icon {
+      width: 56px; height: 56px;
+      border-radius: 1rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .cat-icon.cyan { background: rgba(0,240,255,0.12); border: 1px solid rgba(0,240,255,0.35); color: #00F0FF; }
+    .cat-icon.magenta { background: rgba(255,0,229,0.12); border: 1px solid rgba(255,0,229,0.35); color: #FF00E5; }
+    .cat-icon.purple { background: rgba(176,38,255,0.12); border: 1px solid rgba(176,38,255,0.35); color: #B026FF; }
+    .cat-title { font-size: 1.3rem; font-weight: 700; color: #fff; }
+    .cat-count { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; }
+    .cat-count.cyan { color: #00F0FF; }
+    .cat-count.magenta { color: #FF00E5; }
+    .cat-count.purple { color: #B026FF; }
+    .cat-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .cat-chips span {
+      font-size: 0.72rem;
+      background: rgba(255,255,255,0.08);
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      color: rgba(255,255,255,0.75);
+    }
+    .cat-cta { margin-top: auto; padding-top: 0.5rem; font-size: 0.85rem; font-weight: 600; color: #00F0FF; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .cat-cta i { transition: transform 0.3s ease; }
+    .cat-card.is-open .cat-cta i { transform: rotate(180deg); }
+    .demo-panel { scroll-margin-top: 90px; outline: none; }
+    .demo-panel-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      margin-bottom: 1.5rem; padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .demo-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      color: #00F0FF;
+    }
     /* Shimmer sweep on glass card hover */
     .glass { position: relative; overflow: hidden; }
     .glass::after {
@@ -491,6 +578,45 @@
     }
     .project-image-container:hover .overlay {
       opacity: 1;
+    }
+    /* Browser frame overlay (fake address bar) */
+    .browser-frame {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 26px;
+      background: rgba(5, 6, 15, 0.92);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 10px;
+      z-index: 1;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .browser-frame .b-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .browser-frame .b-dot.cyan { background: #00F0FF; }
+    .browser-frame .b-dot.magenta { background: #FF00E5; }
+    .browser-frame .b-dot.purple { background: #B026FF; }
+    .browser-frame .b-url {
+      margin-left: 6px;
+      font-size: 0.6rem;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.07);
+      padding: 3px 10px;
+      border-radius: 10px;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: 'Courier New', monospace;
     }
     /* Buttons */
     .btn-primary {
@@ -895,6 +1021,7 @@
         <a href="#experience" data-section="experience" class="nav-link text-white/80 text-sm font-medium">Experience</a>
         <a href="#skills" data-section="skills" class="nav-link text-white/80 text-sm font-medium">Skills</a>
         <a href="#services" data-section="services" class="nav-link text-white/80 text-sm font-medium">Services</a>
+        <a href="#webdevservice" data-section="webdevservice" class="nav-link text-white/80 text-sm font-medium">Web Dev Service</a>
         <a href="#projects" data-section="projects" class="nav-link text-white/80 text-sm font-medium">Projects</a>
         <a href="#contact" data-section="contact" class="nav-link text-white/80 text-sm font-medium">Contact</a>
         <button id="navResumeBtn" type="button" class="nav-resume-btn inline-flex items-center gap-2">
@@ -914,6 +1041,7 @@
         <a href="#experience" data-section="experience" class="mobile-link text-white/90 hover:text-[#00F0FF] transition">Experience</a>
         <a href="#skills" data-section="skills" class="mobile-link text-white/90 hover:text-[#00F0FF] transition">Skills</a>
         <a href="#services" data-section="services" class="mobile-link text-white/90 hover:text-[#00F0FF] transition">Services</a>
+        <a href="#webdevservice" data-section="webdevservice" class="mobile-link text-white/90 hover:text-[#00F0FF] transition">Web Dev Service</a>
         <a href="#projects" data-section="projects" class="mobile-link text-white/90 hover:text-[#00F0FF] transition">Projects</a>
         <a href="#contact" data-section="contact" class="mobile-link text-white/90 hover:text-[#00F0FF] transition">Contact</a>
         <button id="navResumeBtnMobile" type="button" class="nav-resume-btn inline-flex items-center justify-center gap-2 w-full">
@@ -1020,6 +1148,16 @@
           <i class="fas fa-cart-shopping text-3xl text-[#00F0FF] mb-3"></i>
           <h4 class="font-semibold text-white">eCommerce</h4>
           <p class="text-white/50 text-sm">🍎 Fruits 🍯 Honey 🐟 Dried Fish</p>
+        </div>
+        <div class="glass hud-corners neon-border-glow p-5 text-center hover:border-[#00F0FF]/50 transition">
+          <i class="fas fa-video text-3xl text-[#00F0FF] mb-3"></i>
+          <h4 class="font-semibold text-white">Content Creation</h4>
+          <p class="text-white/50 text-sm">Facebook, YouTube</p>
+        </div>
+        <div class="glass hud-corners neon-border-glow p-5 text-center hover:border-[#00F0FF]/50 transition">
+          <i class="fas fa-stethoscope text-3xl text-[#00F0FF] mb-3"></i>
+          <h4 class="font-semibold text-white">Healthcare Directory</h4>
+          <p class="text-white/50 text-sm">DocBD.org, Doctor Listing</p>
         </div>
       </div>
     </div>
@@ -1179,17 +1317,12 @@
       <div class="glass hud-corners neon-border-glow p-6 hover:border-[#00F0FF]/60 transition reveal">
         <div class="icon-badge mb-4"><i class="fas fa-globe text-xl text-[#00F0FF]"></i></div>
         <h3 class="text-lg font-bold text-white">NTTN & ISP Network Support</h3>
-        <p class="text-white/60 text-sm mt-2">MikroTik, OLT/ONU, Radius Manager, billing, and internet troubleshooting.</p>
-      </div>
-      <div class="glass hud-corners neon-border-glow p-6 hover:border-[#00F0FF]/60 transition reveal">
-        <div class="icon-badge mb-4"><i class="fas fa-circle-nodes text-xl text-[#00F0FF]"></i></div>
-        <h3 class="text-lg font-bold text-white">Fiber Optic Support</h3>
-        <p class="text-white/60 text-sm mt-2">Fiber splicing, connectivity, and network restoration for ISPs.</p>
+        <p class="text-white/60 text-sm mt-2">MikroTik, OLT/ONU, Radius Manager, billing, and internet troubleshooting, plus fiber splicing and network restoration.</p>
       </div>
       <div class="glass hud-corners neon-border-glow p-6 hover:border-[#00F0FF]/60 transition reveal">
         <div class="icon-badge mb-4"><i class="fas fa-laptop-code text-xl text-[#00F0FF]"></i></div>
-        <h3 class="text-lg font-bold text-white">Web Design & Development</h3>
-        <p class="text-white/60 text-sm mt-2">Responsive websites using HTML, CSS, JavaScript, and Tailwind CSS.</p>
+        <h3 class="text-lg font-bold text-white">Website & Landing Pages Development</h3>
+        <p class="text-white/60 text-sm mt-2">Responsive websites and high-converting landing pages using HTML, CSS, JavaScript, and Tailwind CSS.</p>
       </div>
       <div class="glass hud-corners neon-border-glow p-6 hover:border-[#00F0FF]/60 transition reveal">
         <div class="icon-badge mb-4"><i class="fas fa-blog text-xl text-[#00F0FF]"></i></div>
@@ -1200,11 +1333,6 @@
         <div class="icon-badge mb-4"><i class="fas fa-cart-plus text-xl text-[#00F0FF]"></i></div>
         <h3 class="text-lg font-bold text-white">eCommerce Website</h3>
         <p class="text-white/60 text-sm mt-2">Product 🍎Fruits 🍯Honey 🐟Dried Fish at Roja Shop.</p>
-      </div>
-      <div class="glass hud-corners neon-border-glow p-6 hover:border-[#00F0FF]/60 transition reveal">
-        <div class="icon-badge mb-4"><i class="fas fa-rocket text-xl text-[#00F0FF]"></i></div>
-        <h3 class="text-lg font-bold text-white">Landing Page Development</h3>
-        <p class="text-white/60 text-sm mt-2">High-converting landing pages with modern UI and integrations.</p>
       </div>
       <div class="glass hud-corners neon-border-glow p-6 hover:border-[#00F0FF]/60 transition reveal">
         <div class="icon-badge mb-4"><i class="fas fa-robot text-xl text-[#00F0FF]"></i></div>
@@ -1221,6 +1349,636 @@
         <h3 class="text-lg font-bold text-white">Digital Content Creation</h3>
         <p class="text-white/60 text-sm mt-2">Educational and engaging tech content on Facebook & YouTube.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- ==================== WEBSITE DEVELOPMENT SERVICE (DEMOS) ==================== -->
+  <section id="webdevservice" class="py-20 px-6 max-w-7xl mx-auto">
+    <div class="text-center mb-8 reveal">
+      <h2 class="text-3xl sm:text-4xl font-bold text-white">Website Development <span class="text-[#00F0FF] gradient-heading">Service</span></h2>
+      <div class="section-divider"></div>
+      <p class="text-white/60 max-w-2xl mx-auto mt-4 text-sm sm:text-base">
+        Browse ready-made website designs below. I build custom, professional websites like these for doctors, personal brands, and online shops — tailored with your own content and branding.
+      </p>
+    </div>
+    <!-- Category cards (click to open the designs inside) -->
+    <div id="demoCategories" class="grid md:grid-cols-3 gap-6 mb-10">
+      <button type="button" class="cat-card glass hud-corners neon-border-glow reveal" data-filter="doctor" aria-expanded="false" aria-controls="demoPanel">
+        <span class="cat-icon cyan"><i class="fas fa-user-doctor"></i></span>
+        <span class="cat-title">🩺 Doctor / Clinic</span>
+        <span class="cat-count cyan" data-cat-count="doctor">12 website types</span>
+        <span class="cat-chips">
+          <span>Dentist</span><span>Gynecologist</span><span>Orthopedic Surgeon</span><span>Pediatrician</span><span data-cat-more="doctor">+8 more</span>
+        </span>
+        <span class="cat-cta">View designs <i class="fas fa-chevron-down"></i></span>
+      </button>
+      <button type="button" class="cat-card glass hud-corners neon-border-glow reveal" data-filter="personal" aria-expanded="false" aria-controls="demoPanel">
+        <span class="cat-icon magenta"><i class="fas fa-user"></i></span>
+        <span class="cat-title">👤 Personal Portfolio</span>
+        <span class="cat-count magenta" data-cat-count="personal">6 website types</span>
+        <span class="cat-chips">
+          <span>Photographer</span><span>Graphic Designer</span><span>Freelancer / Consultant</span><span>Writer / Blogger</span><span data-cat-more="personal">+2 more</span>
+        </span>
+        <span class="cat-cta">View designs <i class="fas fa-chevron-down"></i></span>
+      </button>
+      <button type="button" class="cat-card glass hud-corners neon-border-glow reveal" data-filter="ecommerce" aria-expanded="false" aria-controls="demoPanel">
+        <span class="cat-icon purple"><i class="fas fa-cart-shopping"></i></span>
+        <span class="cat-title">🛒 eCommerce</span>
+        <span class="cat-count purple" data-cat-count="ecommerce">6 website types</span>
+        <span class="cat-chips">
+          <span>Fashion Store</span><span>Electronics Store</span><span>Grocery / Food Store</span><span>Jewelry Store</span><span data-cat-more="ecommerce">+2 more</span>
+        </span>
+        <span class="cat-cta">View designs <i class="fas fa-chevron-down"></i></span>
+      </button>
+    </div>
+    <!-- Opened category panel -->
+    <div id="demoPanel" class="demo-panel hidden" tabindex="-1">
+      <div class="demo-panel-head">
+        <h3 id="demoPanelTitle" class="text-xl sm:text-2xl font-bold text-white"></h3>
+        <button type="button" id="demoPanelClose" class="demo-filter-btn"><i class="fas fa-times mr-1"></i> Close</button>
+      </div>
+    <!-- Demo cards grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- 🩺 Doctor / Clinic categories -->
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="doctor">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/dentist</span></div>
+          <img src="https://images.pexels.com/photos/287237/pexels-photo-287237.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Dentist website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=dentist" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-tooth text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">🩺 Dentist</span>
+          <h3 class="text-lg font-bold text-white mt-2">Dentist Website</h3>
+          <p class="text-white/60 text-sm mt-1">Complete dental practice website with online appointment booking, treatment gallery, and patient education portal.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Online Booking</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Treatment Gallery</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Patient Education</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="doctor">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/gynecologist</span></div>
+          <img src="https://images.pexels.com/photos/7089329/pexels-photo-7089329.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Gynecologist website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=gynecologist" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-venus text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">🩺 Gynecologist</span>
+          <h3 class="text-lg font-bold text-white mt-2">Gynecologist Website</h3>
+          <p class="text-white/60 text-sm mt-1">Specialized website for gynecologists with private messaging, pregnancy tracker, and health education resources.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Private Chat</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Pregnancy Guide</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Appointment Booking</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="doctor">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/orthopedic-surgeon</span></div>
+          <img src="https://images.pexels.com/photos/207496/pexels-photo-207496.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Orthopedic Surgeon website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=orthopedic-surgeon" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-bone text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">🩺 Orthopedic Surgeon</span>
+          <h3 class="text-lg font-bold text-white mt-2">Orthopedic Surgeon Website</h3>
+          <p class="text-white/60 text-sm mt-1">Advanced website for orthopedic surgeons with recovery tracking and comprehensive physiotherapy guides.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Recovery Tracker</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Exercise Guide</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Treatment Gallery</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="doctor">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/pediatrician</span></div>
+          <img src="https://images.pexels.com/photos/7653122/pexels-photo-7653122.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Pediatrician website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=pediatrician" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-child-reaching text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">🩺 Pediatrician</span>
+          <h3 class="text-lg font-bold text-white mt-2">Pediatrician Website</h3>
+          <p class="text-white/60 text-sm mt-1">Child-friendly website for pediatricians featuring vaccine tracker, growth charts, and parenting resources.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Vaccine Tracker</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Growth Charts</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Parenting Guide</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="doctor">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/ophthalmologist</span></div>
+          <img src="https://images.pexels.com/photos/5752287/pexels-photo-5752287.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Ophthalmologist website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=ophthalmologist" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-eye text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">🩺 Ophthalmologist</span>
+          <h3 class="text-lg font-bold text-white mt-2">Ophthalmologist Website</h3>
+          <p class="text-white/60 text-sm mt-1">Modern website for ophthalmologists featuring virtual consultation and a comprehensive service catalog.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Virtual Consultation</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Eye Care Blog</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Service Catalog</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="doctor">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/dermatologist</span></div>
+          <img src="https://images.pexels.com/photos/7446660/pexels-photo-7446660.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Dermatologist website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=dermatologist" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-hand-dots text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">🩺 Dermatologist</span>
+          <h3 class="text-lg font-bold text-white mt-2">Dermatologist Website</h3>
+          <p class="text-white/60 text-sm mt-1">Professional website for dermatologists with before/after galleries and a skin condition library.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Before/After Gallery</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Skin Condition Library</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Appointment Booking</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="doctor">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/cardiologist</span></div>
+          <img src="https://images.pexels.com/photos/5207102/pexels-photo-5207102.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Cardiologist website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=cardiologist" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-heart-pulse text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">🩺 Cardiologist</span>
+          <h3 class="text-lg font-bold text-white mt-2">Cardiologist Website</h3>
+          <p class="text-white/60 text-sm mt-1">Specialized website for cardiologists with heart health monitoring and treatment procedure information.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Heart Health Info</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Treatment Procedures</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Emergency Contact</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="doctor">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/neurologist</span></div>
+          <img src="https://images.pexels.com/photos/6010927/pexels-photo-6010927.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Neurologist website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=neurologist" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-brain text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">🩺 Neurologist</span>
+          <h3 class="text-lg font-bold text-white mt-2">Neurologist Website</h3>
+          <p class="text-white/60 text-sm mt-1">Advanced website for neurologists featuring brain health resources and patient consultation booking.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Brain Health Resources</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Treatment Options</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Consultation Booking</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="doctor">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/nephrologist</span></div>
+          <img src="https://images.pexels.com/photos/4989175/pexels-photo-4989175.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Nephrologist website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=nephrologist" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-droplet text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">🩺 Nephrologist</span>
+          <h3 class="text-lg font-bold text-white mt-2">Nephrologist Website</h3>
+          <p class="text-white/60 text-sm mt-1">Comprehensive website for nephrologists with kidney health information and patient management tools.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Kidney Health Info</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Treatment Plans</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Patient Management</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="doctor">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/ent-specialist</span></div>
+          <img src="https://images.pexels.com/photos/5206946/pexels-photo-5206946.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="ENT Specialist website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=ent-specialist" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-ear-listen text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">🩺 ENT Specialist</span>
+          <h3 class="text-lg font-bold text-white mt-2">ENT Specialist Website</h3>
+          <p class="text-white/60 text-sm mt-1">Specialized website for ENT specialists with ear, nose and throat health resources and treatment info.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">ENT Health Resources</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Treatment Procedures</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Appointment Booking</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="doctor">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/surgeon</span></div>
+          <img src="https://images.pexels.com/photos/4483323/pexels-photo-4483323.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Surgeon website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=surgeon" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-user-doctor text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">🩺 Surgeon</span>
+          <h3 class="text-lg font-bold text-white mt-2">Surgeon Website</h3>
+          <p class="text-white/60 text-sm mt-1">Professional website for surgeons with surgical procedures, patient testimonials, and care information.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Surgical Procedures</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Patient Testimonials</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Consultation Booking</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="doctor">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/medicine-specialist</span></div>
+          <img src="https://images.pexels.com/photos/9155926/pexels-photo-9155926.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Medicine Specialist website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=medicine-specialist" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-pills text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">🩺 Medicine Specialist</span>
+          <h3 class="text-lg font-bold text-white mt-2">Medicine Specialist Website</h3>
+          <p class="text-white/60 text-sm mt-1">Comprehensive website for medicine specialists with patient management and digital prescription info.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Patient Tracking</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Health Records</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Appointment Booking</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <!-- 👤 Personal Portfolio categories -->
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="personal">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/photographer</span></div>
+          <img src="https://images.pexels.com/photos/15935628/pexels-photo-15935628.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Photographer website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=photographer" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-camera text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">👤 Photographer</span>
+          <h3 class="text-lg font-bold text-white mt-2">Photographer Website</h3>
+          <p class="text-white/60 text-sm mt-1">A stunning visual portfolio to showcase your photography work, galleries, and booking information.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Photo Gallery</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Booking Form</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Client Testimonials</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="personal">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/graphic-designer</span></div>
+          <img src="https://images.pexels.com/photos/12903003/pexels-photo-12903003.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Graphic Designer website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=graphic-designer" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-palette text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">👤 Graphic Designer</span>
+          <h3 class="text-lg font-bold text-white mt-2">Graphic Designer Website</h3>
+          <p class="text-white/60 text-sm mt-1">A creative portfolio website to display your design projects, brand work, and client case studies.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Project Showcase</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Design Portfolio</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Contact Form</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="personal">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/freelancer</span></div>
+          <img src="https://images.pexels.com/photos/5356222/pexels-photo-5356222.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Freelancer / Consultant website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=freelancer" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-briefcase text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">👤 Freelancer / Consultant</span>
+          <h3 class="text-lg font-bold text-white mt-2">Freelancer / Consultant Website</h3>
+          <p class="text-white/60 text-sm mt-1">A professional personal website highlighting your services, experience, and client success stories.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Service Listing</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Resume/CV</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Client Inquiries</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="personal">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/writer-blogger</span></div>
+          <img src="https://images.pexels.com/photos/261662/pexels-photo-261662.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Writer / Blogger website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=writer-blogger" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-pen-nib text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">👤 Writer / Blogger</span>
+          <h3 class="text-lg font-bold text-white mt-2">Writer / Blogger Website</h3>
+          <p class="text-white/60 text-sm mt-1">A clean blog-style website to publish articles, build an audience, and showcase published work.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Blog Layout</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Article Archive</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Newsletter Signup</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="personal">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/model-influencer</span></div>
+          <img src="https://images.pexels.com/photos/34695305/pexels-photo-34695305.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Model / Influencer website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=model-influencer" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-star text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">👤 Model / Influencer</span>
+          <h3 class="text-lg font-bold text-white mt-2">Model / Influencer Website</h3>
+          <p class="text-white/60 text-sm mt-1">A stylish personal brand website with photo/video galleries and social media integration.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Media Gallery</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Social Links</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Brand Collaboration Form</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="personal">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/architect</span></div>
+          <img src="https://images.pexels.com/photos/8837623/pexels-photo-8837623.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Architect / Interior Designer website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=architect" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-drafting-compass text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">👤 Architect / Interior Designer</span>
+          <h3 class="text-lg font-bold text-white mt-2">Architect / Interior Designer Website</h3>
+          <p class="text-white/60 text-sm mt-1">A visual portfolio website showcasing architectural and interior design projects in detail.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Project Gallery</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Before/After</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Consultation Booking</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <!-- 🛒 eCommerce categories -->
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="ecommerce">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/fashion-store</span></div>
+          <img src="https://images.pexels.com/photos/5424922/pexels-photo-5424922.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Fashion & Clothing Store website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=fashion-store" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-shirt text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">🛒 Fashion & Clothing Store</span>
+          <h3 class="text-lg font-bold text-white mt-2">Fashion & Clothing Store Website</h3>
+          <p class="text-white/60 text-sm mt-1">A complete online clothing store with product catalog, size guide, cart, and checkout flow.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Product Catalog</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Cart & Checkout</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Size Guide</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="ecommerce">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/electronics-store</span></div>
+          <img src="https://images.pexels.com/photos/25809255/pexels-photo-25809255.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Electronics Store website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=electronics-store" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-laptop text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">🛒 Electronics Store</span>
+          <h3 class="text-lg font-bold text-white mt-2">Electronics Store Website</h3>
+          <p class="text-white/60 text-sm mt-1">An online electronics shop with product specs, comparison features, and secure checkout.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Product Specs</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Cart & Checkout</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Warranty Info</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="ecommerce">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/grocery-store</span></div>
+          <img src="https://images.pexels.com/photos/33975355/pexels-photo-33975355.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Grocery / Food Store website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=grocery-store" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-basket-shopping text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">🛒 Grocery / Food Store</span>
+          <h3 class="text-lg font-bold text-white mt-2">Grocery / Food Store Website</h3>
+          <p class="text-white/60 text-sm mt-1">A fast, easy-to-browse grocery store website with categories, delivery info, and online ordering.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Category Browsing</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Delivery Info</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Online Ordering</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="https://rojashopbd.blogspot.com/" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="ecommerce">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/jewelry-store</span></div>
+          <img src="https://images.pexels.com/photos/20858959/pexels-photo-20858959.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Jewelry Store website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=jewelry-store" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-gem text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">🛒 Jewelry Store</span>
+          <h3 class="text-lg font-bold text-white mt-2">Jewelry Store Website</h3>
+          <p class="text-white/60 text-sm mt-1">An elegant jewelry store website with high-quality product galleries and secure checkout.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Product Gallery</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Cart & Checkout</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Certificate Info</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="ecommerce">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/beauty-store</span></div>
+          <img src="https://images.pexels.com/photos/3735630/pexels-photo-3735630.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Beauty & Cosmetics Store website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=beauty-store" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-spa text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">🛒 Beauty & Cosmetics Store</span>
+          <h3 class="text-lg font-bold text-white mt-2">Beauty & Cosmetics Store Website</h3>
+          <p class="text-white/60 text-sm mt-1">A vibrant online store for beauty and cosmetics products with reviews and easy checkout.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Product Reviews</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Cart & Checkout</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Ingredient Info</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="demo-card glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal" data-category="ecommerce">
+        <div class="project-image-container">
+          <div class="browser-frame"><span class="b-dot cyan"></span><span class="b-dot magenta"></span><span class="b-dot purple"></span><span class="b-url">ripon-demo.com/furniture-store</span></div>
+          <img src="https://images.pexels.com/photos/6790093/pexels-photo-6790093.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Furniture / Handicraft Store website demo" loading="lazy">
+          <div class="overlay">
+            <a href="service-details.html?service=furniture-store" class="btn-primary text-sm">View Details</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="icon-badge mb-3"><i class="fas fa-couch text-lg text-[#00F0FF]"></i></div>
+          <span class="demo-badge">🛒 Furniture / Handicraft Store</span>
+          <h3 class="text-lg font-bold text-white mt-2">Furniture / Handicraft Store Website</h3>
+          <p class="text-white/60 text-sm mt-1">A warm, visual online store for furniture and handicraft products with custom order options.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Product Gallery</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Custom Orders</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Cart & Checkout</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2 border-[#00F0FF]/40"><i class="fas fa-eye"></i> Live Demo</a>
+            <a href="https://wa.me/+8801949229055" target="_blank" rel="noopener" class="btn-primary text-sm inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
     </div>
   </section>
 
@@ -1298,56 +2056,21 @@
         </div>
         <div class="p-5">
           <span class="text-xs font-semibold text-[#00F0FF] uppercase tracking-wider">Website</span>
-          <h3 class="text-lg font-bold text-white mt-1">Website Design & Development</h3>
-          <p class="text-white/60 text-sm mt-1">Custom WordPress & Blogspot theme with responsive design, SEO, and fast loading.</p>
+          <h3 class="text-lg font-bold text-white mt-1">Website & Landing Pages Development</h3>
+          <p class="text-white/60 text-sm mt-1">Custom WordPress & Blogspot themes and high-converting landing pages, with responsive design, SEO, and Google Forms + Telegram Bot notifications.</p>
           <div class="flex flex-wrap gap-2 mt-3">
             <span class="text-xs bg-white/10 px-2 py-1 rounded-full">HTML</span>
             <span class="text-xs bg-white/10 px-2 py-1 rounded-full">CSS</span>
             <span class="text-xs bg-white/10 px-2 py-1 rounded-full">JavaScript</span>
             <span class="text-xs bg-white/10 px-2 py-1 rounded-full">WordPress</span>
             <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Blogspot</span>
-          </div>
-        </div>
-      </div>
-      <!-- Project 5 -->
-      <div class="glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal">
-        <div class="project-image-container">
-          <img src="https://i.ibb.co.com/mFCmVc42/screencapture-rojashopbd-blogspot-2026-10-14-00-30-12-0.png" alt="Product landing page development" loading="lazy">
-          <div class="overlay">
-            <a href="https://rojashopbd.blogspot.com/" target="_blank" class="btn-primary text-sm">View Project</a>
-          </div>
-        </div>
-        <div class="p-5">
-          <span class="text-xs font-semibold text-[#00F0FF] uppercase tracking-wider">Landing Page</span>
-          <h3 class="text-lg font-bold text-white mt-1">Product Landing Page</h3>
-          <p class="text-white/60 text-sm mt-1">High-converting landing page with Telegram bot and WhatsApp notifications.</p>
-          <div class="flex flex-wrap gap-2 mt-3">
-            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Telegram</span>
-            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">WhatsApp</span>
-            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">API</span>
-          </div>
-        </div>
-      </div>
-      <!-- Project 6 -->
-      <div class="glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal">
-        <div class="project-image-container">
-          <img src="https://i.ibb.co.com/JFsh1brH/Create-a-Telegram-Bot-1.png" alt="Digital form and bot integration" loading="lazy">
-          <div class="overlay">
-            <a href="https://wa.me/+8801949229055" target="_blank" class="btn-primary text-sm">View Project</a>
-          </div>
-        </div>
-        <div class="p-5">
-          <span class="text-xs font-semibold text-[#00F0FF] uppercase tracking-wider">Integration</span>
-          <h3 class="text-lg font-bold text-white mt-1">Digital Form & Bot Integration</h3>
-          <p class="text-white/60 text-sm mt-1">Google Forms + Apps Script + Telegram Bot for instant notifications.</p>
-          <div class="flex flex-wrap gap-2 mt-3">
-            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Apps Script</span>
-            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Telegram</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Landing Page</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Telegram Bot</span>
             <span class="text-xs bg-white/10 px-2 py-1 rounded-full">Google Forms</span>
           </div>
         </div>
       </div>
-      <!-- Project 7 -->
+      <!-- Project 5 -->
       <div class="glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal">
         <div class="project-image-container">
           <img src="https://i.ibb.co.com/ch8nPhLq/ripon-portfolio-poster-2.png" alt="Digital Content Creator" loading="lazy">
@@ -1366,7 +2089,7 @@
           </div>
         </div>
       </div>
-      <!-- Project 8 -->
+      <!-- Project 6 -->
       <div class="glass hud-corners neon-border-glow tilt-card overflow-hidden group reveal">
         <div class="project-image-container">
           <img src="https://i.ibb.co.com/0RW4TxD2/screencapture-docbd-org-2026-10-14-01-31-18.png" alt="Doctor Listing Directory" loading="lazy">
@@ -1399,11 +2122,11 @@
         <p class="text-white/60 text-sm mt-1">Telecom Projects</p>
       </div>
       <div class="glass hud-corners neon-border-glow p-6 reveal">
-        <div class="stat-number" data-target="15">0</div>
+        <div class="stat-number" data-target="39">0</div>
         <p class="text-white/60 text-sm mt-1">Web Projects</p>
       </div>
       <div class="glass hud-corners neon-border-glow p-6 reveal">
-        <div class="stat-number" data-target="16">0</div>
+        <div class="stat-number" data-target="17">0</div>
         <p class="text-white/60 text-sm mt-1">Technologies</p>
       </div>
     </div>
@@ -1424,10 +2147,10 @@
       <span class="glass px-5 py-3 flex items-center gap-2 text-white/80"><i class="fab fa-blogger text-[#FF5722]"></i> Blogger</span>
       <span class="glass px-5 py-3 flex items-center gap-2 text-white/80"><i class="fas fa-file-code text-[#0F9D58]"></i> Apps Script</span>
       <span class="glass px-5 py-3 flex items-center gap-2 text-white/80"><i class="fab fa-telegram text-[#0088CC]"></i> Telegram Bot</span>
-      <span class="glass px-5 py-3 flex items-center gap-2 text-white/80"><i class="fas fa-wpforms text-[#7248B9]"></i> Google Forms</span>
+      <span class="glass px-5 py-3 flex items-center gap-2 text-white/80"><i class="fas fa-clipboard-list text-[#7248B9]"></i> Google Forms</span>
       <span class="glass px-5 py-3 flex items-center gap-2 text-white/80"><i class="fab fa-whatsapp text-[#25D366]"></i> WhatsApp</span>
       <span class="glass px-5 py-3 flex items-center gap-2 text-white/80"><i class="fas fa-map-marked-alt text-[#4285F4]"></i> Google Maps</span>
-      <span class="glass px-5 py-3 flex items-center gap-2 text-white/80"><i class="fas fa-router text-[#00F0FF]"></i> MikroTik</span>
+      <span class="glass px-5 py-3 flex items-center gap-2 text-white/80"><i class="fas fa-ethernet text-[#00F0FF]"></i> MikroTik</span>
       <span class="glass px-5 py-3 flex items-center gap-2 text-white/80"><i class="fas fa-circle-nodes text-[#00F0FF]"></i> Fiber Optic</span>
       <span class="glass px-5 py-3 flex items-center gap-2 text-white/80"><i class="fas fa-server text-[#00F0FF]"></i> OLT / ONU</span>
       <a href="https://www.facebook.com/ripsk55" target="_blank" class="glass px-5 py-3 flex items-center gap-2 text-white/80 hover:text-white transition-colors">
@@ -1435,6 +2158,9 @@
       </a>
       <a href="https://www.youtube.com/riponsk55" target="_blank" class="glass px-5 py-3 flex items-center gap-2 text-white/80 hover:text-white transition-colors">
         <i class="fab fa-youtube text-[#00F0FF]"></i> YouTube
+      </a>
+      <a href="https://github.com/riponsk55/" target="_blank" rel="noopener" class="glass px-5 py-3 flex items-center gap-2 text-white/80 hover:text-white transition-colors">
+        <i class="fab fa-github text-[#00F0FF]"></i> GitHub
       </a>
       <a href="https://docbd.org/" target="_blank" class="glass px-5 py-3 flex items-center gap-2 text-white/80 hover:text-white transition-colors">
         <i class="fas fa-globe text-[#00F0FF]"></i> DocBD.org
@@ -1473,6 +2199,10 @@
             <i class="fab fa-linkedin text-[#00F0FF] mt-1"></i>
             <div><p class="text-white/60 text-sm">LinkedIn</p><a href="https://www.linkedin.com/in/riponsk55/" target="_blank" rel="noopener" class="text-white hover:text-[#00F0FF] transition">linkedin.com/in/riponsk55</a></div>
           </div>
+          <div class="flex items-start gap-4">
+            <i class="fab fa-github text-[#00F0FF] mt-1"></i>
+            <div><p class="text-white/60 text-sm">GitHub</p><a href="https://github.com/riponsk55/" target="_blank" rel="noopener" class="text-white hover:text-[#00F0FF] transition">github.com/riponsk55</a></div>
+          </div>
         </div>
         <!-- Action buttons -->
         <div class="flex flex-wrap gap-3 mt-8">
@@ -1480,6 +2210,7 @@
           <a href="tel:+8801949229055" class="btn-outline text-sm inline-flex items-center gap-2"><i class="fas fa-phone"></i> Call</a>
           <a href="mailto:raphaelripon@gmail.com" class="btn-outline text-sm inline-flex items-center gap-2"><i class="fas fa-envelope"></i> Email</a>
           <a href="https://www.linkedin.com/in/riponsk55/" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+          <a href="https://github.com/riponsk55/" target="_blank" rel="noopener" class="btn-outline text-sm inline-flex items-center gap-2"><i class="fab fa-github"></i> GitHub</a>
         </div>
       </div>
 
@@ -1535,6 +2266,7 @@
         <a href="https://www.youtube.com/riponsk55" target="_blank" rel="noopener" class="text-white/60 hover:text-[#00F0FF] transition" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
         <a href="https://www.instagram.com/riponsk55" target="_blank" rel="noopener" class="text-white/60 hover:text-[#00F0FF] transition" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
         <a href="https://www.linkedin.com/in/riponsk55/" target="_blank" rel="noopener" class="text-white/60 hover:text-[#00F0FF] transition" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/riponsk55/" target="_blank" rel="noopener" class="text-white/60 hover:text-[#00F0FF] transition" aria-label="GitHub"><i class="fab fa-github"></i></a>
       </div>
       <p id="copyright" class="text-white/40 text-sm"></p>
     </div>
@@ -1553,6 +2285,7 @@
       location: "Bagerhat Sadar, Bagerhat, Khulna, Bangladesh",
       profileImage: "https://i.ibb.co.com/zVh3BqCc/Profile-Picture-2026.jpg", // ← REPLACE with your photo URL
       linkedin: "https://www.linkedin.com/in/riponsk55/",
+      github: "https://github.com/riponsk55/",
       facebook: "https://web.facebook.com/riponsk55",
       youtube: "https://www.youtube.com/riponsk55",
       instagram: "https://www.instagram.com/riponsk55",
@@ -1681,7 +2414,7 @@
       "Telecommunication Engineer",
       "IT & Web Developer",
       "eCommerce Creator",
-      "Digital Content Creation on Facebook & YouTube",
+      "Digital Content Creator",
       "NTTN & ISP / Network Support"
     ];
     let titleIndex = 0, charIndex = 0, isDeleting = false;
@@ -2057,6 +2790,57 @@
         });
       });
     }
+
+    // ============================================================
+    //  WEBSITE DEVELOPMENT SERVICE – 3 CATEGORY CARDS + OPENED PANEL
+    // ============================================================
+    const catCards = document.querySelectorAll('.cat-card');
+    const demoCards = document.querySelectorAll('.demo-card');
+    const demoPanel = document.getElementById('demoPanel');
+    const demoPanelTitle = document.getElementById('demoPanelTitle');
+    const demoPanelClose = document.getElementById('demoPanelClose');
+    const CAT_LABELS = { doctor: '🩺 Doctor / Clinic', personal: '👤 Personal Portfolio', ecommerce: '🛒 eCommerce' };
+
+    // Fill in the real counts from the cards that exist (so the numbers never go out of date)
+    Object.keys(CAT_LABELS).forEach(cat => {
+      const total = document.querySelectorAll('.demo-card[data-category="' + cat + '"]').length;
+      const countEl = document.querySelector('[data-cat-count="' + cat + '"]');
+      if (countEl) countEl.textContent = total + ' website types';
+      const moreEl = document.querySelector('[data-cat-more="' + cat + '"]');
+      if (moreEl) {
+        const shown = moreEl.parentElement.querySelectorAll('span:not([data-cat-more])').length;
+        if (total > shown) moreEl.textContent = '+' + (total - shown) + ' more';
+        else moreEl.remove();
+      }
+    });
+
+    function openCategory(cat) {
+      catCards.forEach(c => {
+        const isActive = c.dataset.filter === cat;
+        c.classList.toggle('is-open', isActive);
+        c.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+      });
+      demoCards.forEach(card => card.classList.toggle('demo-hidden', card.dataset.category !== cat));
+      demoPanelTitle.textContent = CAT_LABELS[cat];
+      demoPanel.classList.remove('hidden');
+      demoPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function closeCategory() {
+      catCards.forEach(c => {
+        c.classList.remove('is-open');
+        c.setAttribute('aria-expanded', 'false');
+      });
+      demoPanel.classList.add('hidden');
+      const cats = document.getElementById('demoCategories');
+      if (cats) cats.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    catCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const isOpen = card.classList.contains('is-open') && !demoPanel.classList.contains('hidden');
+        if (isOpen) closeCategory(); else openCategory(card.dataset.filter);
+      });
+    });
+    if (demoPanelClose) demoPanelClose.addEventListener('click', closeCategory);
 
     console.log('Portfolio ready – Md Ripon Shaikh (Cyberpunk Edition)');
   </script>
